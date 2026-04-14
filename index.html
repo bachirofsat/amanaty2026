@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#10b981">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="مركز امتحاني">
+    <meta name="description" content="تطبيق تسيير مركز إجراء الامتحانات الرسمية - الجزائر">
+    <title>مركز امتحاني - تسيير مركز امتحان</title>
+    <!-- PWA Manifest & Icons -->
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" href="./assets/logo.png">
+    <link rel="apple-touch-icon" href="./assets/logo.png">
+    <!-- Google Fonts: Cairo for modern Arabic Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/style.css?v=2.1">
+</head>
+<body>
+    <!-- Login Screen Overlay -->
+    <div id="login-overlay" class="login-overlay">
+        <div class="login-card">
+            <div class="logo-container">
+                <img src="assets/logo.png" alt="الشعار">
+            </div>
+            <h2>تسجيل الدخول - مركز امتحاني</h2>
+            <p>الرجاء إدخال بيانات الدخول لمركز الامتحان</p>
+            <div class="form-group">
+                <label for="login-user" style="display:block; text-align:right; font-size:0.85rem; margin-bottom:5px; font-weight:600;">اسم المستخدم</label>
+                <input type="text" id="login-user" class="form-control" placeholder="مثال: admin">
+            </div>
+            <div class="form-group">
+                <label for="login-pass" style="display:block; text-align:right; font-size:0.85rem; margin-bottom:5px; font-weight:600;">كلمة المرور</label>
+                <input type="password" id="login-pass" class="form-control" placeholder="مثال: admin">
+            </div>
+            <button class="btn btn-primary" onclick="handleLogin()"><i class="fa-solid fa-right-to-bracket"></i> دخول</button>
+            <div id="login-error">اسم المستخدم أو كلمة المرور غير صحيحة</div>
+        </div>
+    </div>
+
+    <div id="app" class="app-container" style="display: none;">
+        <!-- Sidebar Overlay (Mobile) -->
+        <div id="sidebar-overlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="main-sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <img src="assets/logo.png" alt="الشعار" id="sidebar-logo">
+                </div>
+                <h2>مركز امتحاني</h2>
+                <p>تسيير مركز الامتحان</p>
+                <p style="font-size: 0.7rem; color: var(--accent-color); margin-top: 8px; font-weight: 700;">من تصميم حميدي البشير 2026</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <!-- القسم 1: لوحة التحكم -->
+                <div class="nav-section">
+                    <h3><i class="fa-solid fa-gauge-high"></i> عام</h3>
+                    <ul class="nav-list">
+                        <li><a href="#" data-route="dashboard" class="active"><i class="fa-solid fa-house"></i> <span>لوحة التحكم</span></a></li>
+                        <li><a href="#" data-route="center-data"><i class="fa-solid fa-school"></i> <span>بيانات المركز</span></a></li>
+                        <li><a href="#" data-route="accounts-data"><i class="fa-solid fa-user-shield"></i> <span>تسيير الحسابات</span></a></li>
+                        <li><a href="#" data-route="backup-manager"><i class="fa-solid fa-database"></i> <span>مركز النسخ الاحتياطي</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- القسم 2: البيانات الأساسية -->
+                <div class="nav-section">
+                    <h3><i class="fa-solid fa-database"></i> البيانات والطلبة</h3>
+                    <ul class="nav-list">
+                        <li><a href="#" data-route="subjects-data"><i class="fa-solid fa-book"></i> <span>مواد الامتحان</span></a></li>
+                        <li><a href="#" data-route="rooms-data"><i class="fa-solid fa-door-open"></i> <span>القاعات</span></a></li>
+                        <li><a href="#" data-route="students-data"><i class="fa-solid fa-user-graduate"></i> <span>بيانات المترشحين</span></a></li>
+                        <li><a href="#" data-route="teachers-data"><i class="fa-solid fa-chalkboard-user"></i> <span>بيانات الأساتذة</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- القسم 2: أعضاء المركز -->
+                <div class="nav-section">
+                    <h3><i class="fa-solid fa-users-gear"></i> أعضاء المركز</h3>
+                    <ul class="nav-list">
+                        <li><a href="#" data-route="members-data"><i class="fa-solid fa-users"></i> <span>إمضاءات الأمانة</span></a></li>
+                        <li><a href="#" data-route="guarding-schedule"><i class="fa-solid fa-calendar-days"></i> <span>جدول الحراسة</span></a></li>
+                        <li><a href="#" data-route="absences"><i class="fa-solid fa-user-xmark"></i> <span>الغيابات</span></a></li>
+                        <li><a href="#" data-route="incidents"><i class="fa-solid fa-triangle-exclamation"></i> <span>حالات الغش والخاصة</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- القسم 3: قوالب الطباعة -->
+                <div class="nav-section">
+                    <h3><i class="fa-solid fa-print"></i> قوالب للطباعة</h3>
+                    <ul class="nav-list">
+                        <li><a href="#" data-route="print-candidates"><i class="fa-solid fa-file-lines"></i> <span>قوائم المترشحين</span></a></li>
+                        <li><a href="#" data-route="print-reports"><i class="fa-solid fa-file-contract"></i> <span>محاضر السير</span></a></li>
+                        <li><a href="#" data-route="print-forms"><i class="fa-solid fa-receipt"></i> <span>نماذج أخرى</span></a></li>
+                        <li><a href="#" data-route="notices"><i class="fa-solid fa-signs-post"></i> <span>قصاصات المركز</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- القسم 4: دليل الإجراء -->
+                <div class="nav-section">
+                    <h3><i class="fa-solid fa-book-open"></i> دليل الإجراء</h3>
+                    <ul class="nav-list">
+                        <li><a href="#" data-route="procedures-guide"><i class="fa-solid fa-scroll"></i> <span>دليل مركز الإجراء</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div style="display:flex; align-items:center; gap:20px;">
+                    <button id="sidebar-toggle" class="btn-icon" style="background:var(--primary-color); color:white; border-radius:10px;">
+                        <i class="fa-solid fa-bars-staggered"></i>
+                    </button>
+                    <div class="header-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="ابحث في مركز الإجراء...">
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon" onclick="handleLogout()" title="تسجيل الخروج"><i class="fa-solid fa-power-off" style="color: #ef4444;"></i></button>
+                    <button class="btn-icon" onclick="alert('لا توجد إشعارات جديدة في المركز حالياً.')" title="الإشعارات"><i class="fa-solid fa-bell"></i></button>
+                    <div class="user-profile" onclick="navigateTo('profile')" title="إعدادات الملف الشخصي" style="cursor:pointer;">
+                        <img src="https://ui-avatars.com/api/?name=رئيس+المركز&background=random" alt="User">
+                        <span>رئيس المركز</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-wrapper" id="content-area">
+                <!-- Dynamic Content Will Be Injected Here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Print Area (Hidden in screen mode, shown in print) -->
+    <div id="print-area"></div>
+
+    <!-- Excel Upload & Download Library (SheetJS) -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <script src="./js/data-fetcher.js?v=2.0"></script>
+    <script src="./js/app.js?v=2.0"></script>
+    <script>
+        // Sidebar Toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('main-sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            if (!sidebar) return;
+
+            if (window.innerWidth <= 768) {
+                // Mobile: toggle open class
+                sidebar.classList.toggle('open');
+                overlay.style.display = sidebar.classList.contains('open') ? 'block' : 'none';
+            } else {
+                // Desktop: toggle collapsed
+                sidebar.classList.toggle('collapsed');
+            }
+        }
+
+        document.getElementById('sidebar-toggle').addEventListener('click', toggleSidebar);
+
+        // Close sidebar when clicking overlay
+        document.getElementById('sidebar-overlay').addEventListener('click', function() {
+            const sidebar = document.getElementById('main-sidebar');
+            sidebar.classList.remove('open');
+            this.style.display = 'none';
+        });
+
+        // Close sidebar on mobile when clicking a nav link
+        document.addEventListener('click', function(e) {
+            const link = e.target.closest('.nav-list a');
+            if (link && window.innerWidth <= 768) {
+                const sidebar = document.getElementById('main-sidebar');
+                const overlay = document.getElementById('sidebar-overlay');
+                sidebar.classList.remove('open');
+                overlay.style.display = 'none';
+            }
+        });
+
+        // Handle resize
+        window.addEventListener('resize', function() {
+            const sidebar = document.getElementById('main-sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            if (window.innerWidth > 768) {
+                sidebar.classList.remove('open');
+                sidebar.style.transform = '';
+                overlay.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
